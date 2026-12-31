@@ -218,27 +218,27 @@
   var KEY = 'horoofi_v1';
 
   var LESSONS = [
-    {n:'١', letter:'A', title:'الحرف A — Apple · Ant · Airplane', video:'7G1foJSmeyE',
+    {n:'١', letter:'A', title:'الحرف A', video:'7G1foJSmeyE',
      words:['Apple','Ant','Airplane'],
      steps:['شغّل الفيديو مرة واحدة دون توقف، واترك الطفل يسمع فقط.',
             'أعد التشغيل، وعند كل كلمة أشِر إلى الشيء أو ارسمه على ورقة.',
             'لعبة الدقيقة: اطلب من الطفل اسم شيء في البيت يبدأ بالحرف A.']},
-    {n:'٢', letter:'B', title:'الحرف B — Ball · Bear · Bus', video:'TqWi0gdOj1E',
+    {n:'٢', letter:'B', title:'الحرف B', video:'TqWi0gdOj1E',
      words:['Ball','Bear','Bus'],
      steps:['شغّل الفيديو مرة واحدة، ودع الطفل يردّد بعد كل كلمة.',
             'أعد التشغيل، وأشِر إلى الكرة والدبّ والحافلة عند ظهورها.',
             'لعبة الدقيقة: ابحثا معًا في البيت عن شيء مستدير وسمّياه ball.']},
-    {n:'٣', letter:'C', title:'الحرف C — Cat · Car · Cake', video:'z319qL-nh4M',
+    {n:'٣', letter:'C', title:'الحرف C', video:'z319qL-nh4M',
      words:['Cat','Car','Cake'],
      steps:['شغّل الفيديو، ثم أعد المقطع الأول مرتين حتى يثبت صوت الحرف.',
             'قل «C» ثم الكلمة، واطلب من الطفل أن يقلدهما معًا.',
             'لعبة الدقيقة: ارسما كعكة على ورقة واكتبا فوقها كلمة cake.']},
-    {n:'٤', letter:'D', title:'الحرف D — Dog · Duck · Drum', video:'3EzXuP3AFdo',
+    {n:'٤', letter:'D', title:'الحرف D', video:'3EzXuP3AFdo',
      words:['Dog','Duck','Drum'],
      steps:['شغّل الفيديو كاملًا مرة واحدة.',
             'أعد التشغيل، واطلب من الطفل أن يصفّق عند كل كلمة يسمعها.',
             'لعبة الدقيقة: صفّقا إيقاع طبل على الطاولة وسمّياه drum.']},
-    {n:'٥', letter:'E', title:'الحرف E — Egg · Elephant · Envelope', video:'WdbR3McKHf8',
+    {n:'٥', letter:'E', title:'الحرف E', video:'WdbR3McKHf8',
      words:['Egg','Elephant','Envelope'],
      steps:['شغّل الفيديو، ثم أعد الكلمات الثلاث وحدها.',
             'اطلب من الطفل أن يقول الحرف E ثم كلمة واحدة منها.',
@@ -288,7 +288,7 @@
       head.innerHTML =
         '<span class="lnum">' + L.letter + '</span>' +
         '<span class="ltitle"><b>الدرس ' + L.n + ': ' + L.title + '</b>' +
-        '<span>' + (isUnlocked ? 'دقيقة ونصف فيديو · ' + L.words.length + ' كلمات' : 'يُفتح بعد إتمام الدرس السابق') + '</span></span>' +
+        '<span>' + (isUnlocked ? '<bdi dir="ltr">' + L.words.join(' · ') + '</bdi> · دقيقة ونصف' : 'يُفتح بعد إتمام الدرس السابق') + '</span></span>' +
         '<span class="lstate' + (isDone ? ' done' : '') + '">' + (isDone ? 'أُتمم' : (isUnlocked ? 'متاح' : 'مقفل')) + '</span>';
 
       el.appendChild(head);
@@ -388,7 +388,7 @@
       progress.classList.add('show');
       var pct = Math.round(state.done.length / 5 * 100);
       barFill.style.width = pct + '%';
-      progressText.textContent = 'أتممت ' + state.done.length + ' من 5 دروس · مسجّل بالبريد ' + state.email;
+      progressText.innerHTML = 'أتممت ' + state.done.length + ' من 5 دروس · مسجّل بالبريد <bdi dir="ltr">' + state.email.replace(/[<>&]/g, '') + '</bdi>';
       afterNote.style.display = state.done.length === 5 ? 'block' : 'none';
     } else {
       progress.classList.remove('show');
